@@ -25,3 +25,7 @@ res/drawable-xxhdpi/edits_splash_a10_2e_dark_mode.png=build/transparent/res__dra
 res/drawable-xxhdpi/edits_splash_a10_2e_light_mode.png=build/transparent/res__drawable-xxhdpi__edits_splash_a10_2e_light_mode.png
 res/drawable-xxxhdpi/edits_splash_a10_2e_dark_mode.png=build/transparent/res__drawable-xxxhdpi__edits_splash_a10_2e_dark_mode.png
 res/drawable-xxxhdpi/edits_splash_a10_2e_light_mode.png=build/transparent/res__drawable-xxxhdpi__edits_splash_a10_2e_light_mode.png
+res/drawable-hdpi/nav_logo.webp=build/brand/nav_logo_hdpi.webp
+res/drawable-xhdpi/nav_logo.webp=build/brand/nav_logo_xhdpi.webp
+res/drawable-xxhdpi/nav_logo.png=build/brand/nav_logo_xxhdpi.png
+res/drawable-xxxhdpi/nav_logo.webp=build/brand/nav_logo_xxxhdpi.webp

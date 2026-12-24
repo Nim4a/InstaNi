@@ -8,6 +8,7 @@ tools/
 build/*
 !build/build_args.txt
 !build/igicon/
+!build/brand/
 !build/pinlock_forwarder.smali
 !build/main_settings_clean.xml
 !build/transparent/
