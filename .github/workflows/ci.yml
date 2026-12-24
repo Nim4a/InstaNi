@@ -84,6 +84,16 @@ jobs:
           grep -qx "$pdir" build/patched_dirs.txt || echo "$pdir" >> build/patched_dirs.txt
           echo "patched smali dirs: $(tr '\n' ' ' < build/patched_dirs.txt)"
 
+      - name: Bypass DexShield native integrity guard
+        run: |
+          set -euo pipefail
+          python patch_dexshield.py decoded | tee /tmp/guard.log
+          if grep -q '!!' /tmp/guard.log; then
+            echo "::error::DexShield guard not found in libapksam.so — layout changed"
+            exit 1
+          fi
+          cat build/so_args.txt
+
       - name: Patch settings menu (InstaNi branding, any version)
         run: |
           set -euo pipefail
@@ -138,7 +148,7 @@ jobs:
           APKSIGN_PASS: ''
         run: |
           set -euo pipefail
-          python build_apk.py out/InstaNi-latest.apk $(tr '\n' ' ' < build/build_args.txt) $(tr '\n' ' ' < build/dex_args.txt) | tee /tmp/build.log
+          python build_apk.py out/InstaNi-latest.apk $(tr '\n' ' ' < build/build_args.txt) $(tr '\n' ' ' < build/dex_args.txt) $(tr '\n' ' ' < build/so_args.txt) | tee /tmp/build.log
           if grep -q 'entries not found in APK' /tmp/build.log; then
             echo "::error::build_args references entries missing from the new APK (icons/menu/xml?)"
             exit 1
