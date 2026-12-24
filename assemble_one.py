@@ -9,6 +9,7 @@ and without the stale-cache problem.
 Usage: python assemble_one.py <smali_classesN> <out.dex>
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,7 +31,14 @@ def assemble(smali_dir, out_dex):
     if os.path.exists(work):
         shutil.rmtree(work)
     os.makedirs(work)
-    shutil.copy2(os.path.join(SRC, "apktool.yml"), os.path.join(work, "apktool.yml"))
+    # Pin the dex container to version 035 (minSdk 21): the mod's dex carries
+    # JNI classes with `native constructor <clinit>`, which ART only accepts in
+    # legacy 035 dex files. With targetSdk 37 apktool emits 039 and ART drops
+    # the whole dex (app then dies with ClassNotFoundException).
+    yml = open(os.path.join(SRC, "apktool.yml"), encoding="utf-8").read()
+    yml = re.sub(r"(minSdkVersion:\s*)\d+", r"\g<1>21", yml)
+    with open(os.path.join(work, "apktool.yml"), "w", encoding="utf-8") as f:
+        f.write(yml)
     with open(os.path.join(work, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
         f.write(MANIFEST)
     shutil.copytree(os.path.join(SRC, smali_dir), os.path.join(work, smali_dir))
