@@ -38,25 +38,19 @@ def mirrored_crown(orig):
     return crown  # width 2*(CROWN_RIGHT-CROWN_CENTER_X)
 
 
-def build(orig_path):
-    orig = Image.open(orig_path).convert("RGBA")
-    if orig.size != (MW, MH):
-        orig = orig.resize((MW, MH), Image.LANCZOS)
-
+def build(orig_path=None):
+    """Wordmark only (no crown), left-aligned at x=4 like the original asset."""
     canvas = Image.new("RGBA", (MW * S, MH * S), (0, 0, 0, 0))
-
-    # --- wordmark: fit height, then lean it like the original script ---
-    _, y0, _, y1 = [v * S for v in (0, TEXT_BOX[1], 0, TEXT_BOX[3])]
+    y0, y1 = TEXT_BOX[1] * S, TEXT_BOX[3] * S
     box_h = y1 - y0
-    max_w = (TEXT_BOX[2] - TEXT_BOX[0]) * S
 
     def fits(size):
         f = ImageFont.truetype(FONT, size)
         l, t, r, b = f.getbbox(TEXT)
-        return (b - t) <= box_h and (r - l) <= max_w
+        return (b - t) <= box_h
 
-    lo, hi = 20, 900
-    while lo < hi:                       # largest size that fits the height
+    lo, hi = 20, 1200
+    while lo < hi:
         mid = (lo + hi + 1) // 2
         if fits(mid):
             lo = mid
@@ -77,17 +71,7 @@ def build(orig_path):
                             (1, SHEAR, 0, 0, 1, 0), resample=Image.BICUBIC)
     text_y = y0 + (box_h - h) // 2
     canvas.alpha_composite(layer, (TEXT_BOX[0] * S, text_y))
-    text_right = TEXT_BOX[0] * S + w + extra
-    text_h = h
-
-    # --- crown: mirrored half, sized like the original, right after the wordmark ---
-    crown = mirrored_crown(orig)
-    ch = int((CROWN_BOTTOM - CROWN_TOP) * S * CROWN_SCALE)
-    cw = int(crown.width * ch / crown.height)
-    crown = crown.resize((cw, ch), Image.LANCZOS)
-    cx = text_right + GAP * S
-    canvas.alpha_composite(crown, (cx, y0 + (box_h - ch) // 2))
-    print(f"font size {size} (at {S}x), glyph {w}x{h}, crown {cw}x{ch}, right edge {(cx + cw) / S:.1f}")
+    print(f"font size {size} (at {S}x), glyph {w}x{h}, right edge {(TEXT_BOX[0] * S + w + extra) / S:.1f}")
     return canvas
 
 

@@ -35,3 +35,4 @@ res/drawable-xhdpi/instagram_wordmark_ig_wordmark_r3_finalize_v1.webp=build/bran
 res/drawable-night-xhdpi/instagram_wordmark_ig_wordmark_r3_finalize_v1.webp=build/brand/wordmark_xhdpi.webp
 res/drawable-xxhdpi/instagram_wordmark_ig_wordmark_r3_finalize_v1.webp=build/brand/wordmark_xxhdpi.webp
 res/drawable-night-xxhdpi/instagram_wordmark_ig_wordmark_r3_finalize_v1.webp=build/brand/wordmark_xxhdpi.webp
+res/layout/prefs_item2.xml=build/prefs_item2.xml

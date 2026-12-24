@@ -121,23 +121,17 @@ jobs:
           done < build/patched_dirs.txt
           cat build/dex_args.txt
 
-      - name: Patch branding in resources.arsc
+      - name: Patch branding in resources.arsc + prefs_item2.xml
         run: |
           set -euo pipefail
           unzip -p downloads/instapro.apk resources.arsc > build/resources.arsc.orig
-          python patch_strings_safe.py build/resources.arsc.orig build/resources.arsc \
-            "InstaPro ♚=InstaNi" \
-            "InstaPro ♚ settings=InstaNi settings" \
-            "InstaPro Settings=InstaNi Settings" \
-            "InstaPro Direct=InstaNi Direct" \
-            "Create a backup for InstaPro settings to restore later=Create a backup for InstaNi settings to restore later" \
-            "Restore InstaPro settings from back file created earlier=Restore InstaNi settings from back file created earlier" \
-            "To open InstaPro Settings long press Instagram logo in header=To open InstaNi Settings long press Instagram logo in header" \
-            | tee /tmp/arsc.log
-          if grep -q '!! not found' /tmp/arsc.log; then
-            echo "::error::branding strings not found — InstaPro wording changed upstream, update the patch pairs"
+          python patch_arsc_brand.py build/resources.arsc.orig build/resources.arsc | tee /tmp/arsc.log
+          if ! grep -q 'strings changed' /tmp/arsc.log; then
+            echo "::error::branding patch changed no strings — InstaPro wording changed upstream, review patch_arsc_brand.py"
             exit 1
           fi
+          unzip -p downloads/instapro.apk res/layout/prefs_item2.xml > build/prefs_item2.orig
+          python patch_axml_strings.py build/prefs_item2.orig build/prefs_item2.xml "By SamMods=By Nim4a"
 
       - name: Assemble + Sign
         env:
