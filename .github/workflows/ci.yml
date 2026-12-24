@@ -132,6 +132,8 @@ jobs:
           fi
           unzip -p downloads/instapro.apk res/layout/prefs_item2.xml > build/prefs_item2.orig
           python patch_axml_strings.py build/prefs_item2.orig build/prefs_item2.xml "By SamMods=By Nim4a"
+          unzip -p downloads/instapro.apk res/xml/settings_about.xml > build/settings_about.orig
+          python remove_axml_element.py build/settings_about.orig build/settings_about.xml donate_mod
 
       - name: Assemble + Sign
         env:
