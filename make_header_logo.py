@@ -96,14 +96,18 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     master = build(orig_path)
     targets = {
-        "hdpi": (162, 47, "webp"),
-        "xhdpi": (214, 61, "webp"),
-        "xxhdpi": (324, 93, "png"),
-        "xxxhdpi": (432, 124, "webp"),
+        "nav_logo_hdpi": (162, 47, "webp"),
+        "nav_logo_xhdpi": (214, 61, "webp"),
+        "nav_logo_xxhdpi": (324, 93, "png"),
+        "nav_logo_xxxhdpi": (432, 124, "webp"),
+        # header wordmark: instagram_wordmark_ig_wordmark_r3_finalize_v1.* (mdpi/xhdpi/xxhdpi, day+night)
+        "wordmark_mdpi": (162, 47, "webp"),
+        "wordmark_xhdpi": (214, 61, "webp"),
+        "wordmark_xxhdpi": (324, 93, "webp"),
     }
     for name, (w, h, ext) in targets.items():
         im = master.resize((w, h), Image.LANCZOS)
-        p = os.path.join(out_dir, f"nav_logo_{name}.{ext}")
+        p = os.path.join(out_dir, f"{name}.{ext}")
         if ext == "webp":
             im.save(p, "WEBP", lossless=True, quality=100, method=6)
         else:
